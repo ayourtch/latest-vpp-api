@@ -12,6 +12,13 @@ use serde_repr::{Serialize_repr, Deserialize_repr};
 use typenum;
 use crate::ip_types::*;
 use crate::sfdp_types::*;
+// Implementation for sfdp_per_thread_data
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+pub struct SfdpPerThreadData {
+	pub thread_index: u32,
+	pub session_active: u32,
+	pub session_in_freelist: u32,
+}
 #[derive(Debug, Clone, Serialize, Deserialize, VppMessage)]
 #[message_name_and_crc(sfdp_tenant_add_del_f03b121c)]
 pub struct SfdpTenantAddDel {
@@ -42,6 +49,25 @@ pub struct SfdpSetServices {
 pub struct SfdpSetServicesReply {
 	pub context: u32,
 	pub retval: i32,
+}
+#[derive(Debug, Clone, Serialize, Deserialize, VppMessage)]
+#[message_name_and_crc(sfdp_status_51077d14)]
+pub struct SfdpStatus {
+	pub client_index: u32,
+	pub context: u32,
+}
+#[derive(Debug, Clone, Serialize, Deserialize, VppMessage)]
+#[message_name_and_crc(sfdp_status_reply_7eab38ed)]
+pub struct SfdpStatusReply {
+	pub context: u32,
+	pub retval: i32,
+	pub tenant_capacity: u64,
+	pub session_capacity: u64,
+	pub session_active: u64,
+	pub session_global_free: u64,
+	pub tenant_active: u32,
+	pub n_threads: u32,
+	pub per_thread_data: VariableSizeArray<SfdpPerThreadData>,
 }
 #[derive(Debug, Clone, Serialize, Deserialize, VppMessage)]
 #[message_name_and_crc(sfdp_session_dump_51077d14)]
