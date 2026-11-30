@@ -34,6 +34,16 @@ pub struct PnatRewriteTuple {
 	pub to_offset: u8,
 	pub clear_offset: u8,
 }
+#[derive(Debug, Clone, Serialize_repr, Deserialize_repr)]
+#[repr(u32)]
+pub enum PnatAttachmentPoint {
+	 PNAT_IP4_INPUT=0,
+	 PNAT_IP4_OUTPUT=1,
+	 PNAT_ATTACHMENT_POINT_MAX=2,
+}
+impl Default for PnatAttachmentPoint {
+	fn default() -> Self { PnatAttachmentPoint::PNAT_IP4_INPUT }
+}
 #[derive(Debug, Serialize, Deserialize, Clone, Copy, PartialEq)]
 pub enum PnatMask {
 	 PNAT_SA=1,
@@ -66,16 +76,6 @@ impl AsEnumFlag for PnatMask {
 	 fn size_of_enum_flag() -> u32{
 		 32 as u32
 	}
-}
-#[derive(Debug, Clone, Serialize_repr, Deserialize_repr)]
-#[repr(u32)]
-pub enum PnatAttachmentPoint {
-	 PNAT_IP4_INPUT=0,
-	 PNAT_IP4_OUTPUT=1,
-	 PNAT_ATTACHMENT_POINT_MAX=2,
-}
-impl Default for PnatAttachmentPoint {
-	fn default() -> Self { PnatAttachmentPoint::PNAT_IP4_INPUT }
 }
 #[derive(Debug, Clone, Serialize, Deserialize, VppMessage)]
 #[message_name_and_crc(pnat_binding_add_946ee0b7)]
