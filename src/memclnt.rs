@@ -227,3 +227,31 @@ pub struct GetApiJsonReply {
 	pub retval: i32,
 	pub json: VariableSizeString,
 }
+#[derive(Debug, Clone, Serialize, Deserialize, VppMessage)]
+#[message_name_and_crc(get_api_msg_list_51077d14)]
+pub struct GetApiMsgList {
+	pub client_index: u32,
+	pub context: u32,
+}
+#[derive(Debug, Clone, Serialize, Deserialize, VppMessage)]
+#[message_name_and_crc(get_api_msg_list_reply_ea715b59)]
+pub struct GetApiMsgListReply {
+	pub context: u32,
+	pub retval: i32,
+	pub json: VariableSizeString,
+}
+#[derive(Debug, Clone, Serialize, Deserialize, VppMessage)]
+#[message_name_and_crc(get_api_msg_json_fabd44e3)]
+pub struct GetApiMsgJson {
+	pub client_index: u32,
+	pub context: u32,
+	pub with_help: bool,
+	pub msg_name: VariableSizeString,
+}
+#[derive(Debug, Clone, Serialize, Deserialize, VppMessage)]
+#[message_name_and_crc(get_api_msg_json_reply_ea715b59)]
+pub struct GetApiMsgJsonReply {
+	pub context: u32,
+	pub retval: i32,
+	pub json: VariableSizeString,
+}

@@ -21,6 +21,19 @@ pub struct ThreadData {
 	pub core: u32,
 	pub cpu_socket: u32,
 }
+#[derive(Debug, Clone, Serialize_repr, Deserialize_repr)]
+#[repr(i32)]
+pub enum VlibApiError {
+	 VLIB_API_ERROR_NONE=0,
+	 VLIB_API_ERROR_NO_SUCH_ENTRY=-6,
+	 VLIB_API_ERROR_UNIMPLEMENTED=-9,
+	 VLIB_API_ERROR_NO_SUCH_NODE=-63,
+	 VLIB_API_ERROR_NO_SUCH_NODE2=-64,
+	 VLIB_API_ERROR_API_ENDIAN_FAILED=-159,
+}
+impl Default for VlibApiError {
+	fn default() -> Self { VlibApiError::VLIB_API_ERROR_NONE }
+}
 #[derive(Debug, Clone, Serialize, Deserialize, VppMessage)]
 #[message_name_and_crc(cli_23bfbfff)]
 pub struct Cli {
