@@ -43,6 +43,20 @@ impl Default for LbEncapType {
 }
 #[derive(Debug, Clone, Serialize_repr, Deserialize_repr)]
 #[repr(u32)]
+pub enum LbEncapTypeV2 {
+	 LB_API_ENCAP_TYPE_V2_GRE4=0,
+	 LB_API_ENCAP_TYPE_V2_GRE6=1,
+	 LB_API_ENCAP_TYPE_V2_L3DSR=2,
+	 LB_API_ENCAP_TYPE_V2_NAT4=3,
+	 LB_API_ENCAP_TYPE_V2_NAT6=4,
+	 LB_API_ENCAP_TYPE_V2_NAT6_NOPORT=5,
+	 LB_API_ENCAP_V2_N_TYPES=6,
+}
+impl Default for LbEncapTypeV2 {
+	fn default() -> Self { LbEncapTypeV2::LB_API_ENCAP_TYPE_V2_GRE4 }
+}
+#[derive(Debug, Clone, Serialize_repr, Deserialize_repr)]
+#[repr(u32)]
 pub enum LbLkpTypeT {
 	 LB_API_LKP_SAME_IP_PORT=0,
 	 LB_API_LKP_DIFF_IP_PORT=1,
@@ -62,7 +76,8 @@ pub enum LbVipType {
 	 LB_API_VIP_TYPE_IP4_L3DSR=4,
 	 LB_API_VIP_TYPE_IP4_NAT4=5,
 	 LB_API_VIP_TYPE_IP6_NAT6=6,
-	 LB_API_VIP_N_TYPES=7,
+	 LB_API_VIP_TYPE_IP6_NAT6_NOPORT=7,
+	 LB_API_VIP_N_TYPES=8,
 }
 impl Default for LbVipType {
 	fn default() -> Self { LbVipType::LB_API_VIP_TYPE_IP6_GRE6 }
