@@ -182,6 +182,63 @@ pub struct SfdpSetSpNodeReply {
 	pub retval: i32,
 }
 #[derive(Debug, Clone, Serialize, Deserialize, VppMessage)]
+#[message_name_and_crc(sfdp_set_sp_node_v2_5252d4a8)]
+pub struct SfdpSetSpNodeV2 {
+	pub client_index: u32,
+	pub context: u32,
+	pub tenant_id: u32,
+	pub sp_node: SfdpSpNodeV2,
+	pub node_index: u32,
+}
+#[derive(Debug, Clone, Serialize, Deserialize, VppMessage)]
+#[message_name_and_crc(sfdp_set_sp_node_v2_reply_e8d4e804)]
+pub struct SfdpSetSpNodeV2Reply {
+	pub context: u32,
+	pub retval: i32,
+}
+#[derive(Debug, Clone, Serialize, Deserialize, VppMessage)]
+#[message_name_and_crc(sfdp_set_pre_filter_81c867c0)]
+pub struct SfdpSetPreFilter {
+	pub client_index: u32,
+	pub context: u32,
+	pub tenant_id: u32,
+	pub is_disable: bool,
+	pub name: SfdpPreFilterName,
+}
+#[derive(Debug, Clone, Serialize, Deserialize, VppMessage)]
+#[message_name_and_crc(sfdp_set_pre_filter_reply_e8d4e804)]
+pub struct SfdpSetPreFilterReply {
+	pub context: u32,
+	pub retval: i32,
+}
+#[derive(Debug, Clone, Serialize, Deserialize, VppMessage)]
+#[message_name_and_crc(sfdp_get_pre_filter_09d55da7)]
+pub struct SfdpGetPreFilter {
+	pub client_index: u32,
+	pub context: u32,
+	pub tenant_id: u32,
+}
+#[derive(Debug, Clone, Serialize, Deserialize, VppMessage)]
+#[message_name_and_crc(sfdp_get_pre_filter_reply_d2aaf280)]
+pub struct SfdpGetPreFilterReply {
+	pub context: u32,
+	pub retval: i32,
+	pub is_set: bool,
+	pub name: SfdpPreFilterName,
+}
+#[derive(Debug, Clone, Serialize, Deserialize, VppMessage)]
+#[message_name_and_crc(sfdp_pre_filter_dump_51077d14)]
+pub struct SfdpPreFilterDump {
+	pub client_index: u32,
+	pub context: u32,
+}
+#[derive(Debug, Clone, Serialize, Deserialize, VppMessage)]
+#[message_name_and_crc(sfdp_pre_filter_details_3daf18cd)]
+pub struct SfdpPreFilterDetails {
+	pub context: u32,
+	pub name: SfdpPreFilterName,
+}
+#[derive(Debug, Clone, Serialize, Deserialize, VppMessage)]
 #[message_name_and_crc(sfdp_set_icmp_error_node_90d10424)]
 pub struct SfdpSetIcmpErrorNode {
 	pub client_index: u32,

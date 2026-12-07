@@ -16,6 +16,11 @@ use crate::ip_types::*;
 pub struct SfdpServiceName {
 	pub data: FixedSizeString<typenum::U32>,
 }
+// Implementation for sfdp_pre_filter_name
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+pub struct SfdpPreFilterName {
+	pub data: FixedSizeString<typenum::U32>,
+}
 // Implementation for sfdp_session_key
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct SfdpSessionKey {
@@ -56,6 +61,23 @@ pub enum SfdpSpNode {
 }
 impl Default for SfdpSpNode {
 	fn default() -> Self { SfdpSpNode::SFDP_API_SP_NODE_IP4_REASS }
+}
+#[derive(Debug, Clone, Serialize_repr, Deserialize_repr)]
+#[repr(u8)]
+pub enum SfdpSpNodeV2 {
+	 SFDP_API_SP_NODE_V2_IP4_REASS=0,
+	 SFDP_API_SP_NODE_V2_IP6_REASS=1,
+	 SFDP_API_SP_NODE_V2_IP4_UNKNOWN_PROTO=2,
+	 SFDP_API_SP_NODE_V2_IP6_UNKNOWN_PROTO=3,
+	 SFDP_API_SP_NODE_V2_IP4_ICMP4_ERROR=4,
+	 SFDP_API_SP_NODE_V2_IP6_ICMP6_ERROR=5,
+	 SFDP_API_SP_NODE_V2_IP4_TABLE_OVERFLOW=6,
+	 SFDP_API_SP_NODE_V2_IP6_TABLE_OVERFLOW=7,
+	 SFDP_API_SP_NODE_V2_IP4_PRE_FILTERED=8,
+	 SFDP_API_SP_NODE_V2_IP6_PRE_FILTERED=9,
+}
+impl Default for SfdpSpNodeV2 {
+	fn default() -> Self { SfdpSpNodeV2::SFDP_API_SP_NODE_V2_IP4_REASS }
 }
 #[derive(Debug, Clone, Serialize_repr, Deserialize_repr)]
 #[repr(u8)]
