@@ -17,6 +17,7 @@ pub mod cnat;
 pub mod crypto;
 pub mod crypto_sw_scheduler;
 pub mod ct6;
+pub mod ddos_filter;
 pub mod det44;
 pub mod dev;
 pub mod dhcp;
